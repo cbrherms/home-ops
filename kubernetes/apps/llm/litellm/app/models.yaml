@@ -1,0 +1,28 @@
+---
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMModel
+metadata:
+  name: qwen3-8-27b
+spec:
+  proxyRef: litellm
+  modelName: qwen3.8-27b
+  params:
+    model: openai/qwen3.8-27b
+    apiBase: https://llama-swap-kuzco.lan.${SECRET_DOMAIN}/v1
+    apiKeyRef:
+      name: litellm
+      key: LLAMA_SWAP_API_KEY
+---
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMModel
+metadata:
+  name: qwen3-8-27b-safe
+spec:
+  proxyRef: litellm
+  modelName: qwen3.8-27b-safe
+  params:
+    model: openai/qwen3.8-27b-safe
+    apiBase: https://llama-swap-kuzco.lan.${SECRET_DOMAIN}/v1
+    apiKeyRef:
+      name: litellm
+      key: LLAMA_SWAP_API_KEY
