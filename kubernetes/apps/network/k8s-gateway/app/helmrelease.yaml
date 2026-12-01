@@ -28,3 +28,4 @@ spec:
     watchedResources:
       - "Ingress"
       - "Service"
+      - "HTTPRoute"
