@@ -69,6 +69,18 @@ spec:
         tls:
           - hosts:
               - *host
+    route:
+      main:
+        hostnames:
+          - *host
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - name: main
+                port: 3000
     persistence:
       config:
         enabled: true
