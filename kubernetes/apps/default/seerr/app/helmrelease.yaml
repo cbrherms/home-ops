@@ -82,7 +82,7 @@ spec:
             port: *port
     ingress:
       app:
-        annotations:
+        annotations: &routeAnnotations
           external-dns.alpha.kubernetes.io/target: external.${SECRET_DOMAIN}
           gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Media Management
@@ -100,6 +100,19 @@ spec:
                 service:
                   identifier: app
                   port: http
+    route:
+      app:
+        annotations: *routeAnnotations
+        hostnames:
+          - plexrequests.${SECRET_DOMAIN}
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - name: app
+                port: *port
     persistence:
       config:
         existingClaim: seerr

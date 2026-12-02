@@ -72,7 +72,7 @@ spec:
       ingress:
         enabled: true
         ingressClassName: external
-        annotations:
+        annotations: &routeAnnotations
           external-dns.alpha.kubernetes.io/target: external.${SECRET_DOMAIN}
           gethomepage.dev/enabled: "true"
           gethomepage.dev/icon: authentik.png
@@ -87,7 +87,19 @@ spec:
         hosts:
           - auth.${SECRET_DOMAIN}
         https: false
+      route:
+        main:
+          enabled: true
+          annotations: *routeAnnotations
+          hostnames:
+            - auth.${SECRET_DOMAIN}
+          parentRefs:
+            - name: envoy-external
+              namespace: network
+              sectionName: https
     worker:
+      securityContext:
+        fsGroup: 1000
       autoscaling:
         enabled: true
         minReplicas: 1

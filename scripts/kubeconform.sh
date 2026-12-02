@@ -45,6 +45,7 @@ find "${KUBERNETES_DIR}/apps" -type f -name $kustomize_config -print0 | while IF
   do
     echo "=== Validating kustomizations in ${file/%$kustomize_config} ==="
     kustomize build "${file/%$kustomize_config}" "${kustomize_args[@]}" | \
+      sed -e "s/\${SECRET_DOMAIN}/example.com/g" -e "s/\${SECRET_DOMAIN_ALT}/example.org/g" | \
       kubeconform "${kubeconform_args[@]}"
     if [[ ${PIPESTATUS[0]} != 0 ]]; then
       exit 1

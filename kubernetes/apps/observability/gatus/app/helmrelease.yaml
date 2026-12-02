@@ -107,7 +107,7 @@ spec:
             scrapeTimeout: 10s
     ingress:
       app:
-        annotations:
+        annotations: &routeAnnotations
           external-dns.alpha.kubernetes.io/target: "external.${SECRET_DOMAIN}"
           gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Observability
@@ -124,6 +124,19 @@ spec:
                 service:
                   identifier: app
                   port: http
+    route:
+      app:
+        annotations: *routeAnnotations
+        hostnames:
+          - status.${SECRET_DOMAIN}
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - name: app
+                port: *port
     serviceAccount:
       create: true
       name: gatus
