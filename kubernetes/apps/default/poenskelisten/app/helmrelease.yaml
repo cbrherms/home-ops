@@ -80,13 +80,8 @@ spec:
             port: *port
     ingress:
       app:
-        annotations: &routeAnnotations
+        annotations:
           external-dns.alpha.kubernetes.io/target: external.${SECRET_DOMAIN}
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/group: Other
-          gethomepage.dev/name: Poenskelisten
-          gethomepage.dev/icon: mdi-gift-outline
-          gethomepage.dev/description: Wishlist Management
         className: external
         hosts:
           - host: &host wishlists.${SECRET_DOMAIN}
@@ -101,7 +96,13 @@ spec:
               - *host
     route:
       app:
-        annotations: *routeAnnotations
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/group: Other
+          gethomepage.dev/name: Poenskelisten
+          gethomepage.dev/icon: mdi-gift-outline
+          gethomepage.dev/description: Wishlist Management
+          gethomepage.dev/href: https://wishlists.${SECRET_DOMAIN}
         hostnames:
           - *host
         parentRefs:
