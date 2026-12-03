@@ -82,16 +82,8 @@ spec:
             port: *port
     ingress:
       app:
-        annotations: &routeAnnotations
+        annotations:
           external-dns.alpha.kubernetes.io/target: external.${SECRET_DOMAIN}
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/group: Media Management
-          gethomepage.dev/name: Seerr
-          gethomepage.dev/icon: seerr.png
-          gethomepage.dev/description: Media Request Management
-          gethomepage.dev/widget.type: seerr
-          gethomepage.dev/widget.url: http://seerr.default.svc.cluster.local
-          gethomepage.dev/widget.key: "{{ `{{HOMEPAGE_VAR_SEERR_TOKEN}}` }}"
         className: external
         hosts:
           - host: plexrequests.${SECRET_DOMAIN}
@@ -102,7 +94,16 @@ spec:
                   port: http
     route:
       app:
-        annotations: *routeAnnotations
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/group: Media Management
+          gethomepage.dev/name: Seerr
+          gethomepage.dev/icon: seerr.png
+          gethomepage.dev/description: Media Request Management
+          gethomepage.dev/widget.type: seerr
+          gethomepage.dev/widget.url: http://seerr.default.svc.cluster.local
+          gethomepage.dev/widget.key: "{{ `{{HOMEPAGE_VAR_SEERR_TOKEN}}` }}"
+          gethomepage.dev/href: https://plexrequests.${SECRET_DOMAIN}
         hostnames:
           - plexrequests.${SECRET_DOMAIN}
         parentRefs:
