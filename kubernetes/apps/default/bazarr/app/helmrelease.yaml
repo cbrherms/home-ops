@@ -133,6 +133,18 @@ spec:
                 service:
                   identifier: app
                   port: http
+    route:
+      app:
+        hostnames:
+          - bazarr.${SECRET_DOMAIN}
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - name: app
+                port: *port
     persistence:
       add-ons:
         type: emptyDir

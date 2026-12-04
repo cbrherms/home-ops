@@ -27,6 +27,15 @@ spec:
           paths:
             - path: /
               pathType: Prefix
+    route:
+      main:
+        enabled: true
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+        hostnames:
+          - blackbox-exporter.${SECRET_DOMAIN}
     securityContext:
       readOnlyRootFilesystem: true
       allowPrivilegeEscalation: false
