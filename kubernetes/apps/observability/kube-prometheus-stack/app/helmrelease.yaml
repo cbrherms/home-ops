@@ -44,6 +44,15 @@ spec:
           gethomepage.dev/description: "Web-ui for alerts from Prometheus"
           gethomepage.dev/group: "Observability"
           gethomepage.dev/icon: "alertmanager.png"
+      route:
+        main:
+          enabled: true
+          parentRefs:
+            - name: envoy-internal
+              namespace: network
+              sectionName: https
+          hostnames:
+            - "alertmanager.${SECRET_DOMAIN}"
       alertmanagerSpec:
         useExistingSecret: true
         configSecret: alertmanager-secret
@@ -89,6 +98,15 @@ spec:
         tls:
           - hosts:
               - "prometheus.${SECRET_DOMAIN}"
+      route:
+        main:
+          enabled: true
+          parentRefs:
+            - name: envoy-internal
+              namespace: network
+              sectionName: https
+          hostnames:
+            - "prometheus.${SECRET_DOMAIN}"
       prometheusSpec:
         scrapeInterval: 1m # Must match interval in Grafana Helm chart
         ruleSelectorNilUsesHelmValues: false

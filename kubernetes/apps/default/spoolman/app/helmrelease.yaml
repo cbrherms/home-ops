@@ -86,3 +86,15 @@ spec:
         tls:
           - hosts:
               - *host
+    route:
+      app:
+        hostnames:
+          - *host
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - name: app
+                port: 8000
