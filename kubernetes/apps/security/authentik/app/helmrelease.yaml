@@ -69,14 +69,6 @@ spec:
       resources:
         requests:
           cpu: 200m
-      ingress:
-        enabled: true
-        ingressClassName: external
-        annotations:
-          external-dns.alpha.kubernetes.io/target: external.${SECRET_DOMAIN}
-        hosts:
-          - auth.${SECRET_DOMAIN}
-        https: false
       route:
         main:
           enabled: true
