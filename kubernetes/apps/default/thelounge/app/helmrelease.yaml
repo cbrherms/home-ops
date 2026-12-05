@@ -74,11 +74,6 @@ spec:
         className: internal
         annotations:
           external-dns.alpha.kubernetes.io/target: internal.${SECRET_DOMAIN}
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/group: Other
-          gethomepage.dev/name: The Lounge
-          gethomepage.dev/icon: thelounge.png
-          gethomepage.dev/description: IRC client
         hosts:
           - host: thelounge.${SECRET_DOMAIN}
             paths:
@@ -89,6 +84,13 @@ spec:
                   port: http
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/group: Other
+          gethomepage.dev/name: The Lounge
+          gethomepage.dev/icon: thelounge.png
+          gethomepage.dev/description: IRC client
+          gethomepage.dev/href: "https://thelounge.${SECRET_DOMAIN}"
         hostnames:
           - thelounge.${SECRET_DOMAIN}
         parentRefs:

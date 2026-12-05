@@ -50,12 +50,6 @@ spec:
         className: internal
         annotations:
           external-dns.alpha.kubernetes.io/target: "internal.${SECRET_DOMAIN}"
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/name: phpMyAdmin
-          gethomepage.dev/description: MySQL Database Manager
-          gethomepage.dev/group: Management
-          gethomepage.dev/icon: si-phpmyadmin
-          gethomepage.dev/pod-selector: app.kubernetes.io/name=phpmyadmin
         hosts:
           - host: "{{ .Release.Name }}.${SECRET_DOMAIN}"
             paths:
@@ -66,6 +60,14 @@ spec:
                   port: http
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: phpMyAdmin
+          gethomepage.dev/description: MySQL Database Manager
+          gethomepage.dev/group: Management
+          gethomepage.dev/icon: si-phpmyadmin
+          gethomepage.dev/pod-selector: app.kubernetes.io/name=phpmyadmin
+          gethomepage.dev/href: "https://phpmyadmin.${SECRET_DOMAIN}"
         hostnames:
           - "{{ .Release.Name }}.${SECRET_DOMAIN}"
         parentRefs:

@@ -82,11 +82,6 @@ spec:
         className: internal
         annotations:
           external-dns.alpha.kubernetes.io/target: internal.${SECRET_DOMAIN}
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/description: Privacy-respecting metasearch engine
-          gethomepage.dev/group: Automation
-          gethomepage.dev/icon: searxng.png
-          gethomepage.dev/name: SearXNG
         hosts:
           - host: search.${SECRET_DOMAIN}
             paths:
@@ -96,6 +91,13 @@ spec:
                   port: http
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/description: Privacy-respecting metasearch engine
+          gethomepage.dev/group: Automation
+          gethomepage.dev/icon: searxng.png
+          gethomepage.dev/name: SearXNG
+          gethomepage.dev/href: "https://search.${SECRET_DOMAIN}"
         hostnames:
           - search.${SECRET_DOMAIN}
         parentRefs:

@@ -5,12 +5,6 @@ web:
   ingress:
     enabled: true
     className: internal
-    annotations:
-      gethomepage.dev/enabled: "true"
-      gethomepage.dev/name: Flux Operator
-      gethomepage.dev/group: Observability
-      gethomepage.dev/description: FluxCD Kubernetes Operator
-      gethomepage.dev/icon: flux-operator.svg
     hosts:
       - host: &host flux.${SECRET_DOMAIN}
         paths:
@@ -27,3 +21,10 @@ web:
         sectionName: https
     hostnames:
       - *host
+    annotations:
+      gethomepage.dev/enabled: "true"
+      gethomepage.dev/name: Flux Operator
+      gethomepage.dev/group: Observability
+      gethomepage.dev/description: FluxCD Kubernetes Operator
+      gethomepage.dev/icon: flux-operator.svg
+      gethomepage.dev/href: "https://flux.${SECRET_DOMAIN}"

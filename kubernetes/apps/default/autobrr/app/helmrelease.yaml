@@ -85,14 +85,6 @@ spec:
       app:
         annotations:
           external-dns.alpha.kubernetes.io/target: internal.${SECRET_DOMAIN}
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/description: Modern Download Automation
-          gethomepage.dev/group: Media Management
-          gethomepage.dev/icon: autobrr
-          gethomepage.dev/name: Autobrr
-          gethomepage.dev/widget.type: autobrr
-          gethomepage.dev/widget.url: http://autobrr.default.svc.cluster.local
-          gethomepage.dev/widget.key: "{{ `{{HOMEPAGE_VAR_AUTOBRR_TOKEN}}` }}"
         className: internal
         hosts:
           - host: autobrr.${SECRET_DOMAIN}
@@ -103,6 +95,16 @@ spec:
                   port: http
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/description: Modern Download Automation
+          gethomepage.dev/group: Media Management
+          gethomepage.dev/icon: autobrr
+          gethomepage.dev/name: Autobrr
+          gethomepage.dev/widget.type: autobrr
+          gethomepage.dev/widget.url: http://autobrr.default.svc.cluster.local
+          gethomepage.dev/widget.key: "{{ `{{HOMEPAGE_VAR_AUTOBRR_TOKEN}}` }}"
+          gethomepage.dev/href: "https://autobrr.${SECRET_DOMAIN}"
         hostnames:
           - autobrr.${SECRET_DOMAIN}
         parentRefs:
