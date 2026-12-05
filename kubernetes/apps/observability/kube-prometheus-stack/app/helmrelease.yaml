@@ -37,16 +37,17 @@ spec:
         hosts:
           - "alertmanager.${SECRET_DOMAIN}"
         pathType: Prefix
-        annotations:
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/name: "Alertmanager"
-          gethomepage.dev/pod-selector: "app.kubernetes.io/name=alertmanager"
-          gethomepage.dev/description: "Web-ui for alerts from Prometheus"
-          gethomepage.dev/group: "Observability"
-          gethomepage.dev/icon: "alertmanager.png"
       route:
         main:
           enabled: true
+          annotations:
+            gethomepage.dev/enabled: "true"
+            gethomepage.dev/name: "Alertmanager"
+            gethomepage.dev/pod-selector: "app.kubernetes.io/name=alertmanager"
+            gethomepage.dev/description: "Web-ui for alerts from Prometheus"
+            gethomepage.dev/group: "Observability"
+            gethomepage.dev/icon: "alertmanager.png"
+            gethomepage.dev/href: "https://alertmanager.${SECRET_DOMAIN}"
           parentRefs:
             - name: envoy-internal
               namespace: network
@@ -83,15 +84,6 @@ spec:
       ingress:
         enabled: true
         ingressClassName: internal
-        annotations:
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/icon: prometheus.png
-          gethomepage.dev/name: Prometheus
-          gethomepage.dev/group: Observability
-          gethomepage.dev/widget.type: prometheus
-          gethomepage.dev/widget.url: http://kube-prometheus-stack-prometheus.observability.svc.cluster.local:9090
-          gethomepage.dev/pod-selector: >-
-            app.kubernetes.io/instance in (kube-prometheus-stack)
         pathType: Prefix
         hosts:
           - "prometheus.${SECRET_DOMAIN}"
@@ -101,6 +93,16 @@ spec:
       route:
         main:
           enabled: true
+          annotations:
+            gethomepage.dev/enabled: "true"
+            gethomepage.dev/icon: prometheus.png
+            gethomepage.dev/name: Prometheus
+            gethomepage.dev/group: Observability
+            gethomepage.dev/widget.type: prometheus
+            gethomepage.dev/widget.url: http://kube-prometheus-stack-prometheus.observability.svc.cluster.local:9090
+            gethomepage.dev/pod-selector: >-
+              app.kubernetes.io/instance in (kube-prometheus-stack)
+            gethomepage.dev/href: "https://prometheus.${SECRET_DOMAIN}"
           parentRefs:
             - name: envoy-internal
               namespace: network

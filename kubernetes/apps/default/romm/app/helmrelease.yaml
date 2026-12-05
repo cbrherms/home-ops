@@ -115,11 +115,6 @@ spec:
         className: internal
         annotations:
           external-dns.alpha.kubernetes.io/target: internal.${SECRET_DOMAIN}
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/group: Media
-          gethomepage.dev/name: RomM
-          gethomepage.dev/icon: romm.png
-          gethomepage.dev/description: ROM Library Manager
         hosts:
           - host: &host "romm.${SECRET_DOMAIN}"
             paths:
@@ -133,6 +128,13 @@ spec:
               - *host
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/group: Media
+          gethomepage.dev/name: RomM
+          gethomepage.dev/icon: romm.png
+          gethomepage.dev/description: ROM Library Manager
+          gethomepage.dev/href: "https://romm.${SECRET_DOMAIN}"
         hostnames:
           - *host
         parentRefs:

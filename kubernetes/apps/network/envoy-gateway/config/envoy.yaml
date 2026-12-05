@@ -91,6 +91,52 @@ spec:
         certificateRefs:
           - name: "${SECRET_DOMAIN/./-}-production-tls"
 ---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.envoyproxy.io/envoyproxy_v1alpha1.json
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata:
+  name: envoy-internal
+spec:
+  mergeType: StrategicMerge
+  provider:
+    type: Kubernetes
+    kubernetes:
+      envoyService:
+        name: envoy-internal
+        externalTrafficPolicy: Cluster
+  logging:
+    level:
+      default: info
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.networking.k8s.io/gateway_v1.json
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: envoy-internal
+spec:
+  gatewayClassName: envoy
+  infrastructure:
+    parametersRef:
+      group: gateway.envoyproxy.io
+      kind: EnvoyProxy
+      name: envoy-internal
+    annotations:
+      lbipam.cilium.io/ips: "192.168.0.80"
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+    - name: https
+      protocol: HTTPS
+      port: 443
+      allowedRoutes:
+        namespaces:
+          from: All
+      tls:
+        certificateRefs:
+          - name: "${SECRET_DOMAIN/./-}-production-tls"
+          - name: "${SECRET_DOMAIN_ALT//./-}-production-tls"
+---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.networking.k8s.io/httproute_v1.json
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -101,6 +147,8 @@ metadata:
 spec:
   parentRefs:
     - name: envoy-external
+      sectionName: http
+    - name: envoy-internal
       sectionName: http
   rules:
     - filters:
