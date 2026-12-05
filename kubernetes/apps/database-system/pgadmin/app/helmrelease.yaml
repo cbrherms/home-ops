@@ -78,20 +78,6 @@ spec:
         ports:
           http:
             port: *port
-    ingress:
-      app:
-        enabled: true
-        className: internal
-        hosts:
-          - host: &host pgadmin.${SECRET_DOMAIN}
-            paths:
-              - path: /
-                service:
-                  identifier: app
-                  port: http
-        tls:
-          - hosts:
-              - *host
     route:
       app:
         annotations:
@@ -102,7 +88,7 @@ spec:
           gethomepage.dev/description: Postgres Database Manager
           gethomepage.dev/href: "https://pgadmin.${SECRET_DOMAIN}"
         hostnames:
-          - *host
+          - pgadmin.${SECRET_DOMAIN}
         parentRefs:
           - name: envoy-internal
             namespace: network

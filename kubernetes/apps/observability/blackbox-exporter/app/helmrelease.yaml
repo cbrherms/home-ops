@@ -19,14 +19,6 @@ spec:
       retries: 3
   values:
     fullnameOverride: blackbox-exporter
-    ingress:
-      enabled: true
-      className: internal
-      hosts:
-        - host: blackbox-exporter.${SECRET_DOMAIN}
-          paths:
-            - path: /
-              pathType: Prefix
     route:
       main:
         enabled: true

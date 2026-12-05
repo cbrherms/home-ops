@@ -75,19 +75,6 @@ spec:
         ports:
           http:
             port: *port
-    ingress:
-      app:
-        className: internal
-        hosts:
-          - host: &host "{{ .Release.Name }}.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                service:
-                  identifier: app
-                  port: http
-        tls:
-          - hosts:
-              - *host
     route:
       app:
         annotations:
@@ -98,7 +85,7 @@ spec:
           gethomepage.dev/icon: "https://raw.githubusercontent.com/autobrr/qui/refs/heads/main/web/public/qui.png"
           gethomepage.dev/description: Multi Instance qBittorrent WebUI
         hostnames:
-          - *host
+          - "{{ .Release.Name }}.${SECRET_DOMAIN}"
         parentRefs:
           - name: envoy-internal
             namespace: network

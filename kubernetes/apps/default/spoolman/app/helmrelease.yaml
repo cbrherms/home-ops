@@ -72,24 +72,10 @@ spec:
         ports:
           http:
             port: 8000
-    ingress:
-      app:
-        className: internal
-        hosts:
-          - host: &host spoolman.${SECRET_DOMAIN}
-            paths:
-              - path: /
-                pathType: Prefix
-                service:
-                  identifier: app
-                  port: http
-        tls:
-          - hosts:
-              - *host
     route:
       app:
         hostnames:
-          - *host
+          - spoolman.${SECRET_DOMAIN}
         parentRefs:
           - name: envoy-internal
             namespace: network

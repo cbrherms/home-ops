@@ -2,17 +2,6 @@
 serviceMonitor:
   create: true
 web:
-  ingress:
-    enabled: true
-    className: internal
-    hosts:
-      - host: &host flux.${SECRET_DOMAIN}
-        paths:
-          - path: /
-            pathType: Prefix
-    tls:
-      - hosts:
-          - *host
   httpRoute:
     enabled: true
     parentRefs:
@@ -20,7 +9,7 @@ web:
         namespace: network
         sectionName: https
     hostnames:
-      - *host
+      - flux.${SECRET_DOMAIN}
     annotations:
       gethomepage.dev/enabled: "true"
       gethomepage.dev/name: Flux Operator
