@@ -88,14 +88,14 @@ spec:
             editable: true
             options:
               path: /var/lib/grafana/dashboards/kubernetes
-          - name: nginx
+          - name: envoy
             orgId: 1
-            folder: Nginx
+            folder: Envoy
             type: file
             disableDeletion: false
             editable: true
             options:
-              path: /var/lib/grafana/dashboards/nginx
+              path: /var/lib/grafana/dashboards/envoy
           - name: system
             orgId: 1
             folder: System
@@ -250,13 +250,25 @@ spec:
           gnetId: 11454
           revision: 14
           datasource: Prometheus
-      nginx:
-        nginx:
-          url: https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/deploy/grafana/dashboards/nginx.json
-          datasource: Prometheus
-        nginx-request-handling-performance:
-          url: https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/deploy/grafana/dashboards/request-handling-performance.json
-          datasource: Prometheus
+      envoy:
+        overview:
+          # renovate: depName="Envoy Gateway / Overview"
+          gnetId: 25869
+          revision: 7
+          datasource:
+            - {name: DS_PROMETHEUS, value: Prometheus}
+        upstream:
+          # renovate: depName="Envoy Gateway / Upstream"
+          gnetId: 25870
+          revision: 6
+          datasource:
+            - {name: DS_PROMETHEUS, value: Prometheus}
+        downstream:
+          # renovate: depName="Envoy Gateway / Downstream"
+          gnetId: 25871
+          revision: 5
+          datasource:
+            - {name: DS_PROMETHEUS, value: Prometheus}
       system:
         node-feature-discovery:
           url: https://raw.githubusercontent.com/kubernetes-sigs/node-feature-discovery/master/examples/grafana-dashboard.json
