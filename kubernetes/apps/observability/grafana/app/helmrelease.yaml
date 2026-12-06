@@ -165,9 +165,6 @@ spec:
           gnetId: 1860 # https://grafana.com/grafana/dashboards/1860?tab=revisions
           revision: 31
           datasource: Prometheus
-        node-feature-discovery:
-          url: https://raw.githubusercontent.com/kubernetes-sigs/node-feature-discovery/master/examples/grafana-dashboard.json
-          datasource: Prometheus
       infrastructure:
         proxmox-ve:
           # renovate: depName="Proxmox via Prometheus"
@@ -183,8 +180,10 @@ spec:
           datasource:
             - {name: DS_PROMETHEUS, value: Prometheus}
         dragonfly:
-          url: https://raw.githubusercontent.com/dragonflydb/dragonfly/main/tools/local/monitoring/grafana/provisioning/dashboards/dashboard.json
-          datasource: Prometheus
+          url: https://raw.githubusercontent.com/dragonflydb/dragonfly-operator/main/monitoring/grafana-dashboard.json
+          datasource:
+            - {name: DS_PROMETHEUS, value: prometheus}
+            - {name: DS_EXPRESSION, value: __expr__}
       storage:
         longhorn:
           # renovate: depName="Longhorn"
