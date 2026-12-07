@@ -7,7 +7,7 @@ ipv6_prefix = 48
 # If the request IP is in trusted_proxies list, the client IP address is
 # extracted from the X-Forwarded-For and X-Real-IP headers. This should be
 # used if SearXNG is behind a reverse proxy or load balancer.
-# 10.69.0.0/16 is the pod CIDR (ingress-nginx pods).
+# 10.69.0.0/16 is the pod CIDR (Envoy pods).
 trusted_proxies = ['127.0.0.0/8', '10.69.0.0/16']
 
 [botdetection.ip_limit]

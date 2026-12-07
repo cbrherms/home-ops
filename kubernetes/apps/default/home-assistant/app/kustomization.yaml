@@ -4,5 +4,5 @@ kind: Kustomization
 resources:
   - ./backendtrafficpolicy.yaml
   - ./certificate.yaml
-  - ./ingress.yaml
+  - ./service.yaml
   - ./httproute.yaml
