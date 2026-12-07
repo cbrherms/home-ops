@@ -31,7 +31,6 @@ spec:
               tag: v2.8.0
             env:
               HOMEPAGE_ALLOWED_HOSTS: home.${SECRET_DOMAIN}
-              HOMEPAGE_AUTH_ENABLED: "true"
               HOMEPAGE_EXTERNAL_URL: https://home.${SECRET_DOMAIN}
               TZ: "${TIMEZONE}"
             envFrom:
