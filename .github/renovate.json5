@@ -59,6 +59,24 @@
   packageRules: [
     {
       description: [
+        'Offer each Longhorn chart minor version separately',
+      ],
+      matchManagers: [
+        'flux',
+      ],
+      matchDatasources: [
+        'docker',
+      ],
+      matchDepTypes: [
+        'HelmChart',
+      ],
+      matchPackageNames: [
+        'ghcr.io/home-operations/charts-mirror/longhorn',
+      ],
+      separateMultipleMinor: true,
+    },
+    {
+      description: [
         'Flux Group',
       ],
       groupName: 'Flux',
