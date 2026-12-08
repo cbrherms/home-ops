@@ -33,6 +33,7 @@ spec:
                 template:
                   spec:
                     automountServiceAccountToken: false
+                    terminationGracePeriodSeconds: 300
   values:
     image: cr.agentgateway.dev/agentgateway:v1.8.1@sha256:d6298255637ec9712b02287d7eb097dc419dd2093b0946567714b51838b9b695
     mode: readonly
@@ -71,6 +72,8 @@ spec:
         adminAddr: "off"
         statsAddr: 0.0.0.0:15020
         readinessAddr: 0.0.0.0:15021
+        connectionMinTerminationDeadline: 10s
+        connectionTerminationDeadline: 295s
       gateways:
         default:
           port: 4000
