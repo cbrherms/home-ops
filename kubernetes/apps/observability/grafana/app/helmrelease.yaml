@@ -64,6 +64,14 @@ spec:
             editable: true
             options:
               path: /var/lib/grafana/dashboards/data
+          - name: ai
+            orgId: 1
+            folder: AI
+            type: file
+            disableDeletion: false
+            editable: true
+            options:
+              path: /var/lib/grafana/dashboards/ai
           - name: storage
             orgId: 1
             folder: Storage
@@ -144,6 +152,13 @@ spec:
             jsonData:
               maxLines: 2000
     dashboards:
+      ai:
+        agentgateway:
+          # renovate: depName="AgentGateway Overview"
+          gnetId: 24590
+          revision: 1
+          datasource:
+            - {name: DS_PROMETHEUS, value: prometheus}
       default:
         cloudflared:
           # renovate: depName="Cloudflare Tunnels (cloudflared)"
