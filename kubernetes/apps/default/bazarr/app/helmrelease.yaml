@@ -135,6 +135,9 @@ spec:
           - backendRefs:
               - name: app
                 port: *port
+            timeouts:
+              request: 5m
+              backendRequest: 5m
     persistence:
       add-ons:
         type: emptyDir
