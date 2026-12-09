@@ -1,0 +1,51 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app open-webui
+  namespace: flux-system
+spec:
+  targetNamespace: llm
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: *app
+  dependsOn:
+    - name: agentgateway
+    - name: cloudnative-pg-cluster
+    - name: dragonfly-operator
+    - name: external-secrets-stores
+    - name: volsync
+  path: ./kubernetes/apps/llm/open-webui/app
+  prune: true
+  components:
+    - ../../../../components/dragonfly
+    - ../../../../components/volsync
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  healthChecks:
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      name: open-webui
+      namespace: llm
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      name: open-webui-init-db
+      namespace: llm
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: open-webui
+      namespace: llm
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: open-webui
+      namespace: llm
+  wait: false
+  interval: 30m
+  retryInterval: 1m
+  timeout: 20m
+  postBuild:
+    substitute:
+      APP: *app
+      VOLSYNC_CAPACITY: 10Gi

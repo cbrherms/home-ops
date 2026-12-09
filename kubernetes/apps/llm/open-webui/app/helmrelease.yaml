@@ -1,0 +1,141 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app open-webui
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: open-webui
+  install:
+    timeout: 15m
+    remediation:
+      retries: 3
+  upgrade:
+    timeout: 15m
+    cleanupOnFail: true
+    remediation:
+      retries: 0
+  dependsOn:
+    - name: volsync
+      namespace: volsync-system
+  values:
+    controllers:
+      open-webui:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        strategy: Recreate
+        initContainers:
+          init-db:
+            image:
+              repository: ghcr.io/home-operations/postgres-init
+              tag: 18.7.0@sha256:6d4cfa4b8d343eb6fa0de8dd9ec416a2007f346bb631fc8e246e1f39eee6c4aa
+            envFrom:
+              - secretRef:
+                  name: open-webui-init-db
+        containers:
+          app:
+            image:
+              repository: ghcr.io/open-webui/open-webui
+              tag: v0.14.0@sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10
+            env:
+              TZ: "${TIMEZONE}"
+              HOME: /tmp
+              WEBUI_URL: "https://open-webui.${SECRET_DOMAIN}"
+              ENABLE_SIGNUP: "false"
+              ENABLE_VERSION_UPDATE_CHECK: "false"
+              ENABLE_OLLAMA_API: "false"
+              ENABLE_OPENAI_API: "true"
+              OPENAI_API_BASE_URL: http://agentgateway.llm.svc.cluster.local:4000/v1
+              ENABLE_WEBSOCKET_SUPPORT: "true"
+              REDIS_URL: redis://open-webui-dragonfly:6379
+              WEBSOCKET_MANAGER: redis
+              ENABLE_WEB_SEARCH: "true"
+              WEB_SEARCH_ENGINE: searxng
+              SEARXNG_QUERY_URL: http://searxng.default.svc.cluster.local:8080/search?q=<query>
+            envFrom:
+              - secretRef:
+                  name: open-webui-secret
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: &port 8080
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness: *probes
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 90
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
+            resources:
+              requests:
+                cpu: 100m
+                memory: 1Gi
+              limits:
+                memory: 2Gi
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 568
+        runAsGroup: 568
+        fsGroup: 568
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile: {type: RuntimeDefault}
+    service:
+      app:
+        controller: *app
+        ports:
+          http:
+            port: *port
+    route:
+      app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/group: AI
+          gethomepage.dev/name: Open WebUI
+          gethomepage.dev/icon: open-webui.png
+          gethomepage.dev/description: Chat with local models
+          gethomepage.dev/href: "https://open-webui.${SECRET_DOMAIN}"
+        hostnames:
+          - "open-webui.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - name: app
+                port: *port
+            timeouts:
+              request: 0s
+    persistence:
+      config:
+        existingClaim: *app
+        globalMounts:
+          - path: /app/backend/data
+      static:
+        type: emptyDir
+        globalMounts:
+          - path: /app/backend/open_webui/static
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
