@@ -24,23 +24,6 @@ spec:
   sourceRef:
     kind: GitRepository
     name: flux-system
-  healthChecks:
-    - apiVersion: external-secrets.io/v1
-      kind: ExternalSecret
-      name: open-webui
-      namespace: llm
-    - apiVersion: external-secrets.io/v1
-      kind: ExternalSecret
-      name: open-webui-init-db
-      namespace: llm
-    - apiVersion: helm.toolkit.fluxcd.io/v2
-      kind: HelmRelease
-      name: open-webui
-      namespace: llm
-    - apiVersion: apps/v1
-      kind: Deployment
-      name: open-webui
-      namespace: llm
   wait: false
   interval: 30m
   retryInterval: 1m

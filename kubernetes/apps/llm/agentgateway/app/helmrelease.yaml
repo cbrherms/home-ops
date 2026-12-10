@@ -54,17 +54,17 @@ spec:
       - name: AGENTGATEWAY_API_KEY
         valueFrom:
           secretKeyRef:
-            name: agentgateway
+            name: agentgateway-secret
             key: AGENTGATEWAY_API_KEY
       - name: LLAMA_SWAP_API_KEY
         valueFrom:
           secretKeyRef:
-            name: agentgateway
+            name: agentgateway-secret
             key: LLAMA_SWAP_API_KEY
       - name: OPEN_WEBUI_AGENTGATEWAY_API_KEY
         valueFrom:
           secretKeyRef:
-            name: agentgateway
+            name: agentgateway-secret
             key: OPEN_WEBUI_AGENTGATEWAY_API_KEY
     resources:
       requests:
