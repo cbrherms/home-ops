@@ -26,11 +26,12 @@ spec:
           app:
             image:
               repository: ghcr.io/cbrherms/llama-swap-wol-proxy-dev
-              tag: rolling@sha256:7b723e2c6e28368894acae86d451450be1f76d73d1bdebb615c946be56c35488
+              tag: 2026.12.10@sha256:848a86c9edf7aac70fac2ebe3351461feb216d085ac7ccf785d64a96f1668bd7
             env:
               LS_WOL_LISTEN: ":18080"
               LS_WOL_UPSTREAM: "https://llama-swap-kuzco.lan.${SECRET_DOMAIN}"
               LS_WOL_TIMEOUT: "180"
+              LLAMA_SWAP_REWRITE_HOST: "true"
               LS_WOL_WAKE_COMMAND: >-
                 printf 'url = "http://home-assistant.default.svc.cluster.local:8123/api/services/wake_on_lan/send_magic_packet"\nrequest = "POST"\nheader = "Authorization: Bearer %s"\nheader = "Content-Type: application/json"\ndata = "{\"mac\":\"%s\"}"\n'
                 "$HOME_ASSISTANT_TOKEN" "$KUZCO_MAC_ADDR" | curl --fail --silent

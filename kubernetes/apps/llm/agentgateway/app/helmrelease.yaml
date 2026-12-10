@@ -100,15 +100,9 @@ spec:
               apiKey: $${LLAMA_SWAP_API_KEY}
               baseUrl: "http://llama-swap-wol-proxy.llm.svc.cluster.local:8080/v1"
               model: qwen3.8-27b
-            requestHeaders:
-              set:
-                host: llama-swap-kuzco.lan.${SECRET_DOMAIN}
           - name: qwen3.8-27b-safe
             provider: openAI
             params:
               apiKey: $${LLAMA_SWAP_API_KEY}
               baseUrl: "http://llama-swap-wol-proxy.llm.svc.cluster.local:8080/v1"
               model: qwen3.8-27b-safe
-            requestHeaders:
-              set:
-                host: llama-swap-kuzco.lan.${SECRET_DOMAIN}
