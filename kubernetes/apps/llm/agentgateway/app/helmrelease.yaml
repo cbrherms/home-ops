@@ -98,11 +98,11 @@ spec:
             provider: openAI
             params:
               apiKey: $${LLAMA_SWAP_API_KEY}
-              baseUrl: "https://llama-swap-kuzco.lan.${SECRET_DOMAIN}/v1"
+              baseUrl: "http://llama-swap-wol-proxy.llm.svc.cluster.local:8080/v1"
               model: qwen3.8-27b
           - name: qwen3.8-27b-safe
             provider: openAI
             params:
               apiKey: $${LLAMA_SWAP_API_KEY}
-              baseUrl: "https://llama-swap-kuzco.lan.${SECRET_DOMAIN}/v1"
+              baseUrl: "http://llama-swap-wol-proxy.llm.svc.cluster.local:8080/v1"
               model: qwen3.8-27b-safe

@@ -1,0 +1,76 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app llama-swap-wol-proxy
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: *app
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    controllers:
+      llama-swap-wol-proxy:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        strategy: Recreate
+        containers:
+          app:
+            image:
+              repository: ghcr.io/cbrherms/llama-swap-wol-proxy-dev
+              tag: rolling@sha256:7b723e2c6e28368894acae86d451450be1f76d73d1bdebb615c946be56c35488
+            env:
+              LS_WOL_LISTEN: ":18080"
+              LS_WOL_UPSTREAM: "https://llama-swap-kuzco.lan.${SECRET_DOMAIN}"
+              LS_WOL_TIMEOUT: "180"
+              LS_WOL_WAKE_COMMAND: >-
+                printf 'url = "http://home-assistant.default.svc.cluster.local:8123/api/services/wake_on_lan/send_magic_packet"\nrequest = "POST"\nheader = "Authorization: Bearer %s"\nheader = "Content-Type: application/json"\ndata = "{\"mac\":\"%s\"}"\n'
+                "$HOME_ASSISTANT_TOKEN" "$KUZCO_MAC_ADDR" | curl --fail --silent
+                --show-error --max-time 10 --config -
+            envFrom:
+              - secretRef:
+                  name: *app
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /status
+                    port: &port 18080
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness: *probes
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                memory: 128Mi
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile: {type: RuntimeDefault}
+    service:
+      app:
+        controller: *app
+        ports:
+          http:
+            port: 8080
+            targetPort: *port
