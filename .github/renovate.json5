@@ -119,10 +119,23 @@
         commitMessageTopic: '{{{groupName}}} group',
       },
       separateMinorPatch: true,
+      separateMultipleMinor: true,
       matchPackageNames: [
         '/siderolabs/talosctl/',
         '/siderolabs/installer/',
       ],
+    },
+    {
+      description: [
+        'Offer each kubelet minor version separately',
+      ],
+      matchDatasources: [
+        'docker',
+      ],
+      matchPackageNames: [
+        'ghcr.io/siderolabs/kubelet',
+      ],
+      separateMultipleMinor: true,
     },
     {
       matchDatasources: [
