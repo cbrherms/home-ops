@@ -20,7 +20,6 @@ resources:
   - ./k8s-gateway.yaml
   - ./longhorn.yaml
   - ./metrics-server.yaml
-  - ./moco.yaml
   - ./node-feature-discovery.yaml
   - ./openebs.yaml
   - ./piraeus.yaml
