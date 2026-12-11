@@ -153,6 +153,11 @@ spec:
         path: /mnt/user/data/Media/Games
         globalMounts:
           - path: /romm/library
+      run:
+        type: emptyDir
+        medium: Memory
+        globalMounts:
+          - path: /run
       tmpfs:
         type: emptyDir
         globalMounts:
