@@ -61,6 +61,18 @@
   packageRules: [
     {
       description: [
+        'Use the custom manager for Homebrew action versions',
+      ],
+      matchManagers: [
+        'github-actions',
+      ],
+      matchPackageNames: [
+        'Homebrew/actions',
+      ],
+      enabled: false,
+    },
+    {
+      description: [
         'Offer each Longhorn chart minor version separately',
       ],
       matchManagers: [
@@ -314,6 +326,21 @@
     },
   ],
   customManagers: [
+    {
+      customType: 'regex',
+      description: [
+        'Update pinned Homebrew actions in workflows',
+      ],
+      managerFilePatterns: [
+        '/^\\.github/workflows/[^/]+\\.ya?ml$/',
+      ],
+      matchStrings: [
+        '(?:^|\\r?\\n)[ \\t]*-?[ \\t]*uses:[ \\t]*[\\x22\\x27]?Homebrew/actions(?:/[\\w./-]+)?@(?<currentDigest>[a-f0-9]{40})[\\x22\\x27]?[ \\t]+#[ \\t]*(?<currentValue>[^\\s#]+)',
+      ],
+      depNameTemplate: 'Homebrew/actions',
+      datasourceTemplate: 'github-tags',
+      versioningTemplate: 'regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:\\.(?<build>\\d+))?$',
+    },
     {
       customType: 'regex',
       description: [
