@@ -32,7 +32,8 @@ spec:
       storageMinimalAvailablePercentage: "1"
       guaranteedEngineManagerCPU: "20"
       guaranteedReplicaManagerCPU: "20"
-      orphanAutoDeletion: true
+      orphanResourceAutoDeletion: replica-data;instance
+      orphanResourceAutoDeletionGracePeriod: 300
       nodeDrainPolicy: allow-if-replica-is-stopped
       replicaNodeLevelSoftAntiAffinity: true
       replicaZoneLevelSoftAntiAffinity: true
