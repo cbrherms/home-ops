@@ -8,6 +8,9 @@ spec:
   talos:
     # renovate: datasource=docker depName=ghcr.io/siderolabs/installer
     version: v1.12.12
+  nodeSelector:
+    matchLabels:
+      kubernetes.io/hostname: talos-worker-01
   drain:
     enabled: true
   policy:
