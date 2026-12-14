@@ -361,6 +361,7 @@
       ],
       managerFilePatterns: [
         '/(^|/)kubernetes/.+\\.ya?ml(?:\\.j2)?$/',
+        '/^bootstrap/talos/talconfig\\.ya?ml$/',
       ],
       matchStrings: [
         'datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( repository=(?<registryUrl>\\S+))?\\n.+: (&\\S+\\s)?(?<currentValue>\\S+)',

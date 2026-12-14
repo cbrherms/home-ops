@@ -44,9 +44,17 @@ echo "=== Validating kustomizations in ${KUBERNETES_DIR}/apps ==="
 find "${KUBERNETES_DIR}/apps" -type f -name $kustomize_config -print0 | while IFS= read -r -d $'\0' file;
   do
     echo "=== Validating kustomizations in ${file/%$kustomize_config} ==="
+    schema_args=("${kubeconform_args[@]}")
+    if [[ "${file}" == */system-upgrade/tuppr/upgrades/kustomization.yaml ]]; then
+      schema_args=(
+        "-schema-location"
+        "https://k8s-schemas.home-operations.com/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json"
+        "${schema_args[@]}"
+      )
+    fi
     kustomize build "${file/%$kustomize_config}" "${kustomize_args[@]}" | \
       sed -e "s/\${SECRET_DOMAIN}/example.com/g" -e "s/\${SECRET_DOMAIN_ALT}/example.org/g" | \
-      kubeconform "${kubeconform_args[@]}"
+      kubeconform "${schema_args[@]}"
     if [[ ${PIPESTATUS[0]} != 0 ]]; then
       exit 1
     fi
