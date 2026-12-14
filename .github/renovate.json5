@@ -91,6 +91,39 @@
     },
     {
       description: [
+        'Offer each Cilium chart minor version separately',
+      ],
+      matchManagers: [
+        'flux',
+      ],
+      matchDatasources: [
+        'docker',
+      ],
+      matchDepTypes: [
+        'HelmChart',
+      ],
+      matchPackageNames: [
+        'quay.io/cilium/charts/cilium',
+      ],
+      separateMultipleMinor: true,
+    },
+    {
+      description: [
+        'Offer each bootstrap Cilium chart minor version separately',
+      ],
+      matchManagers: [
+        'helmfile',
+      ],
+      matchDatasources: [
+        'helm',
+      ],
+      matchPackageNames: [
+        'cilium',
+      ],
+      separateMultipleMinor: true,
+    },
+    {
+      description: [
         'Flux Group',
       ],
       groupName: 'Flux',
