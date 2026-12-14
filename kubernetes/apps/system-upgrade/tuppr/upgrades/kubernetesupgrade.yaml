@@ -1,0 +1,26 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/tuppr.home-operations.com/kubernetesupgrade_v1alpha1.json
+apiVersion: tuppr.home-operations.com/v1alpha1
+kind: KubernetesUpgrade
+metadata:
+  name: kubernetes
+spec:
+  kubernetes:
+    # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
+    version: v1.34.13
+  healthChecks:
+    - apiVersion: longhorn.io/v1beta2
+      kind: Volume
+      namespace: longhorn-system
+      description: Longhorn volumes are healthy or detached
+      expr: >-
+        (status.state == "detached" && status.robustness == "unknown") ||
+        (status.state == "attached" && status.robustness == "healthy")
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: postgres16
+      namespace: database-system
+      description: PostgreSQL cluster is healthy
+      expr: >-
+        status.phase == "Cluster in healthy state" &&
+        status.readyInstances == object.spec.instances
