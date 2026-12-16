@@ -1,0 +1,40 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: llmkube
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: llmkube
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    namespace: llm
+    modelCache:
+      enabled: true
+      mode: perService
+      size: 25Gi
+      storageClass: longhorn-cache
+    metrics:
+      secure: false
+    prometheus:
+      serviceMonitor:
+        enabled: true
+      inferencePodMonitor:
+        enabled: true
+    grafana:
+      dashboards:
+        enabled: true
+        only:
+          - llmkube-inference
+          - llamacpp-dashboard
+        annotations:
+          grafana_folder: AI
