@@ -5,4 +5,5 @@ resources:
   - ./namespace.yaml
   - ./agentgateway/ks.yaml
   - ./llama-swap-wol-proxy/ks.yaml
+  - ./llmkube/ks.yaml
   - ./open-webui/ks.yaml
