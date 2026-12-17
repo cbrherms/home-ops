@@ -96,6 +96,13 @@ spec:
             port: *port
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/group: AI
+          gethomepage.dev/name: Hermes Agent
+          gethomepage.dev/icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/hermes-agent.png
+          gethomepage.dev/description: AI assistant
+          gethomepage.dev/href: "https://hermes.${SECRET_DOMAIN}"
         hostnames:
           - "hermes.${SECRET_DOMAIN}"
         parentRefs:
