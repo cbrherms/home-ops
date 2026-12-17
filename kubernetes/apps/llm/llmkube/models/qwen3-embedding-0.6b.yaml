@@ -36,5 +36,6 @@ spec:
     cpu: "4"
     memory: 6Gi
   endpoint:
+    path: /v1/embeddings
     port: 8080
     type: ClusterIP
