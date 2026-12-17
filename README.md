@@ -6,7 +6,7 @@
 [![Kubernetes](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.sheartech.uk%2Fquery%3Fformat%3Dendpoint%26metric%3Dkubernetes_version&style=for-the-badge&logo=kubernetes&logoColor=white&color=blue&label=%20)](https://www.talos.dev/)&nbsp;&nbsp;
 [![GitHub last commit](https://img.shields.io/github/last-commit/cbrherms/home-ops?color=blue&style=for-the-badge&logoColor=white&logo=github&label=%20)](https://github.com/cbrherms/home-ops/commits/main)
 
-[![Age-Days](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.sheartech.uk%2Fquery%3Fmetric%3Dcluster_age_days&style=flat-squaree&label=Age)](https://github.com/kashalls/kromgo/)&nbsp;&nbsp;&nbsp;
+[![Age-Days](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.sheartech.uk%2Fquery%3Fmetric%3Dcluster_age_days&style=flat-square&label=Age)](https://github.com/kashalls/kromgo/)&nbsp;&nbsp;&nbsp;
 [![Uptime-Days](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.sheartech.uk%2Fquery%3Fmetric%3Dcluster_uptime_days&style=flat-square&label=Uptime)](https://github.com/kashalls/kromgo/)&nbsp;&nbsp;&nbsp;
 [![Active-Alerts](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.sheartech.uk%2Fquery%3Fmetric%3Dprometheus_active_alerts&style=flat-square&label=Firing%20Alerts)](https://github.com/kashalls/kromgo/)&nbsp;&nbsp;&nbsp;
 [![Node-Count](https://img.shields.io/endpoint?url=https%3A%2F%2Fkromgo.sheartech.uk%2Fquery%3Fmetric%3Dcluster_node_count&style=flat-square&label=Nodes)](https://github.com/kashalls/kromgo/)&nbsp;&nbsp;&nbsp;
@@ -102,26 +102,23 @@ For my Home DNS I am using unbound built in to my pfSense router. Along with unb
 | PVE-05      | Dell R730XD  | 2x E5-2680v4 | 56 Cores | 256GB | PVE8.x | Main VM node 1     |
 | PVE-06      | Dell R630    | 2x E5-2690v4 | 56 Cores | 128GB | PVE8.x | Main VM node 2     |
 | PVE-R330-01 | Dell R330    | E3-1270 v5   | 8 Cores  | 48GB  | PVE8.x | Aux VM node        |
-| PVE-HA      | Gigabyte NUC | i5-4200U     | 4 Cores  | 16GB  | PVE8.x | Homeassistant host |
 
-Total CPU: 124 Cores
-Total RAM: 448GB
-
-Note: 4 nodes not best practice, currently supported by quorum devices until HA is migrated to another node and PVE-HA decommissioned
+Total CPU: 120 logical cores
+Total RAM: 432GB
 
 ### Kubernetes Cluster
 
 | Name            | Device       | CPU      | Cores   | RAM  | OS Disk  | Data Disk   | OS    | Purpose           |
 |-----------------|--------------|----------|---------|------|----------|-------------|-------|-------------------|
-| talos-master-01 | Proxmox VM   | Virtual  | 12 vCPU | 16GB | 64GB SSD | 1TB NVME  | Talos | k8s control-plane |
-| talos-master-02 | Proxmox VM   | Virtual  | 12 vCPU | 16GB | 64GB SSD | 1TB NVME  | Talos | k8s control-plane |
-| talos-master-03 | Proxmox VM   | Virtual  | 12 vCPU | 16GB | 64GB SSD | 1TB NVME  | Talos | k8s control-plane |
-| talos-worker-01 | Proxmox VM   | Virtual  | 12 vCPU | 16GB | 64GB SSD | 1TB NVME  | Talos | k8s worker        |
-| talos-worker-02 | Proxmox VM   | Virtual  | 12 vCPU | 16GB | 64GB SSD | 1TB NVME  | Talos | k8s worker        |
-| talos-worker-03 | Proxmox VM   | Virtual  | 12 vCPU | 16GB | 64GB SSD | 1TB NVME  | Talos | k8s worker        |
+| talos-master-01 | Proxmox VM   | Virtual  | 12 vCPU | 32GB | 256GB SSD | 1TB NVME  | Talos | k8s control-plane |
+| talos-master-02 | Proxmox VM   | Virtual  | 12 vCPU | 24GB | 256GB SSD | 1TB NVME  | Talos | k8s control-plane |
+| talos-master-03 | Proxmox VM   | Virtual  | 12 vCPU | 32GB | 256GB SSD | 1TB NVME  | Talos | k8s control-plane |
+| talos-worker-01 | Proxmox VM   | Virtual  | 12 vCPU | 24GB | 256GB SSD | 1TB NVME  | Talos | k8s worker        |
+| talos-worker-02 | Proxmox VM   | Virtual  | 12 vCPU | 32GB | 256GB SSD | 1TB NVME  | Talos | k8s worker        |
+| talos-worker-03 | Proxmox VM   | Virtual  | 12 vCPU | 24GB | 256GB SSD | 1TB NVME  | Talos | k8s worker        |
 
 Total CPU: 72 threads
-Total RAM: 96GB
+Total RAM: 168GB
 
 ### Supporting Hardware
 
