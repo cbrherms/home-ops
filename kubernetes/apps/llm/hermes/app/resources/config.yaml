@@ -1,0 +1,27 @@
+---
+model:
+  default: deepseek-v4.1-flash
+  provider: custom
+  base_url: http://agentgateway.llm.svc.cluster.local:4000/v1
+  key_env: HERMES_AGENTGATEWAY_API_KEY
+
+terminal:
+  backend: local
+  cwd: /opt/data
+
+approvals:
+  mode: manual
+  cron_mode: deny
+
+security:
+  redact_secrets: true
+
+dashboard:
+  trusted_proxies:
+    - 10.69.0.0/16
+
+webapp:
+  enabled: true
+  host: 0.0.0.0
+  port: 9120
+  public_url: https://hermes.${SECRET_DOMAIN}
