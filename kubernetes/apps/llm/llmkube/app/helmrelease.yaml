@@ -20,8 +20,9 @@ spec:
     namespace: llm
     modelCache:
       enabled: true
-      mode: perService
-      size: 25Gi
+      mode: shared
+      accessMode: ReadWriteMany
+      size: 100Gi
       storageClass: longhorn-cache
     metrics:
       secure: false
