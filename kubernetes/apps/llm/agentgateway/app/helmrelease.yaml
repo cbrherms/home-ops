@@ -56,6 +56,11 @@ spec:
           secretKeyRef:
             name: agentgateway-secret
             key: AGENTGATEWAY_API_KEY
+      - name: HERMES_AGENTGATEWAY_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: agentgateway-secret
+            key: HERMES_AGENTGATEWAY_API_KEY
       - name: LLAMA_SWAP_API_KEY
         valueFrom:
           secretKeyRef:
@@ -66,6 +71,11 @@ spec:
           secretKeyRef:
             name: agentgateway-secret
             key: OPEN_WEBUI_AGENTGATEWAY_API_KEY
+      - name: OPENROUTER_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: agentgateway-secret
+            key: OPENROUTER_API_KEY
     resources:
       requests:
         cpu: 100m
@@ -88,12 +98,18 @@ spec:
             mode: strict
             keys:
               - key: $${AGENTGATEWAY_API_KEY}
+              - key: $${HERMES_AGENTGATEWAY_API_KEY}
               - key: $${OPEN_WEBUI_AGENTGATEWAY_API_KEY}
           timeout:
             requestTimeout: 900s
             backendRequestTimeout: 900s
             responseIdleTimeout: 900s
         models:
+          - name: deepseek-v4.1-flash
+            provider: openrouter
+            params:
+              apiKey: $${OPENROUTER_API_KEY}
+              model: deepseek/deepseek-v4.1-flash
           - name: qwen3.8-27b
             provider: openAI
             params:
