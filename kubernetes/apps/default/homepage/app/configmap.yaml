@@ -103,6 +103,10 @@ data:
         style: row
         columns: 4
         icon: mdi-movie-cog
+      Download Clients:
+        style: row
+        columns: 4
+        icon: mdi-download-multiple
       Infrastructure:
         style: row
         columns: 4

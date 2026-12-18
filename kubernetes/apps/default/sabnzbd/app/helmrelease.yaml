@@ -92,7 +92,7 @@ spec:
       app:
         annotations:
           gethomepage.dev/enabled: "true"
-          gethomepage.dev/group: Media Management
+          gethomepage.dev/group: Download Clients
           gethomepage.dev/name: SABnzbd
           gethomepage.dev/icon: sabnzbd.png
           gethomepage.dev/description: NZB Download Client

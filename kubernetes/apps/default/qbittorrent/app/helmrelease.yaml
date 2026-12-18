@@ -95,7 +95,7 @@ spec:
       app:
         annotations:
           gethomepage.dev/enabled: "true"
-          gethomepage.dev/group: Media Management
+          gethomepage.dev/group: Download Clients
           gethomepage.dev/name: qBit-01
           gethomepage.dev/icon: qbittorrent.png
           gethomepage.dev/description: Torrent Client
