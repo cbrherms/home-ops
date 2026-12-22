@@ -3,7 +3,7 @@
 # renovate: datasource=docker depName=ghcr.io/siderolabs/installer
 talosVersion: v1.13.13
 # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
-kubernetesVersion: v1.36.8
+kubernetesVersion: v1.37.4
 
 clusterName: "main"
 endpoint: https://192.168.0.70:6443
