@@ -34,7 +34,7 @@ spec:
             dependsOn: init-db
             image:
               repository: ghcr.io/kiwigrid/k8s-sidecar
-              tag: 2.14.7@sha256:2118cbf17b7d50ee948b66e0f38b3ccb867ea6293fa7142bf654cdf06faddd53
+              tag: 2.19.0@sha256:5d45a588f541d2bd6c1009c790f3e8c26d50c50a97c34ac4aac22cb66cce8d73
               # Issue with 2.x.x causing high RAM usage
               # Issue with 1.30.10+ https://github.com/kiwigrid/k8s-sidecar/issues/431
             env:
