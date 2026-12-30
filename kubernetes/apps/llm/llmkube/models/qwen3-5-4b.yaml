@@ -1,4 +1,16 @@
 ---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: qwen3-5-4b-compiler-cache
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+  storageClassName: longhorn
+---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/inference.llmkube.dev/model_v1alpha1.json
 apiVersion: inference.llmkube.dev/v1alpha1
 kind: Model
@@ -29,7 +41,14 @@ spec:
   contextSize: 8192
   parallelSlots: 1
   jinja: true
-  noWarmup: true
+  # Persist compiled GPU kernels; a cold compile takes about 12 minutes
+  extraVolumes:
+    - name: compiler-cache
+      persistentVolumeClaim:
+        claimName: qwen3-5-4b-compiler-cache
+  extraVolumeMounts:
+    - name: compiler-cache
+      mountPath: /root/.cache/neo_compiler_cache
   extraArgs:
     - --cache-ram
     - "0"
