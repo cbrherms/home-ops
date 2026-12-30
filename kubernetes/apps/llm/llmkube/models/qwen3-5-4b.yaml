@@ -32,6 +32,8 @@ spec:
   extraArgs:
     - --cache-ram
     - "0"
+    - --log-verbosity
+    - "4"
   resources:
     gpu: 1
     cpu: "4"
