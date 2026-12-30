@@ -29,6 +29,7 @@ spec:
   contextSize: 8192
   parallelSlots: 1
   jinja: true
+  noWarmup: true
   extraArgs:
     - --cache-ram
     - "0"
