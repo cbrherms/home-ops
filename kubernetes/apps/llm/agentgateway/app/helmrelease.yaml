@@ -110,6 +110,11 @@ spec:
             params:
               apiKey: $${OPENROUTER_API_KEY}
               model: deepseek/deepseek-v4.1-flash
+          - name: qwen3.5-4b
+            provider: openAI
+            params:
+              baseUrl: "http://qwen3-5-4b.llm.svc.cluster.local:8080/v1"
+              model: qwen3-5-4b
           - name: qwen3.8-27b
             provider: openAI
             params:
