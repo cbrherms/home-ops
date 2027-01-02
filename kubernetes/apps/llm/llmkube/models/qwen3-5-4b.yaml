@@ -50,6 +50,8 @@ spec:
     - name: compiler-cache
       mountPath: /root/.cache/neo_compiler_cache
   extraArgs:
+    - --reasoning
+    - "off"
     - --cache-ram
     - "0"
     - --log-verbosity
