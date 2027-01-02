@@ -36,11 +36,14 @@ metadata:
 spec:
   modelRef: qwen3-5-4b
   runtime: llamacpp
-  image: ghcr.io/ggml-org/llama.cpp:server-vulkan-b13537@sha256:192ec67a88dec828f5715ca8bc7bf220c482bbf976662b2744cd8358026ac2a6
+  image: ghcr.io/ggml-org/llama.cpp:server-openvino-b13537@sha256:0c6ae470608279afe643cc71ba1acb6021897633d34f61df2e1dffa1ebc8a82a
   replicas: 1
   contextSize: 16384
   parallelSlots: 1
   jinja: true
+  env:
+    - name: GGML_OPENVINO_DEVICE
+      value: GPU
   # Persist compiled GPU kernels; a cold compile takes about 12 minutes
   extraVolumes:
     - name: compiler-cache
