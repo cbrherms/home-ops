@@ -95,7 +95,7 @@ spec:
           app:
             image:
               repository: ghcr.io/cbrherms/kometa
-              tag: v2.5.5@sha256:f15448ec7877478067ef9d75b27043ac80e254b5b86de97b97286b2e7c60faf1
+              tag: 3.0.0@sha256:fa4a644673428462a2c1e726748caaf952fd71c35b9944ec5f17e4883a666c86
             command:
               - /bin/sh
               - -c
