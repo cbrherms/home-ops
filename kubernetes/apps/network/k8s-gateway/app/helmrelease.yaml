@@ -16,6 +16,8 @@ spec:
     remediation:
       retries: 3
   values:
+    image:
+      registry: codefloe.com
     fullnameOverride: k8s-gateway
     domain: "${SECRET_DOMAIN}"
     ttl: 1
